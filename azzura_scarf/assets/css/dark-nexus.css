@@ -1,0 +1,483 @@
+/* ══════════════════════════════════════════════════════════════════
+   AZZURA SCARF — DARK MODE "NEXUS"
+   Tema: Midnight Plum × Neon Rose × Cyber Gold
+   Toggle: <html data-theme="nexus">
+   ══════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+/* ── Root overrides (semua CSS var di-override saat nexus aktif) ── */
+[data-theme="nexus"] {
+    --primary:       #ff6b9d;        /* neon rose — brand utama */
+    --primary-light: #ff8fb5;
+    --secondary:     #c084fc;        /* cyber violet */
+    --accent:        #fbbf24;        /* cyber gold */
+    --accent-light:  #fef3c7;
+    --blush:         rgba(255,107,157,0.08);
+    --cream:         #0a0d14;        /* void black — bg utama */
+    --rose:          #fb7185;
+    --text-dark:     #f0e6ff;        /* lavender white */
+    --text-muted:    #8b7aa8;
+    --border:        rgba(255,107,157,0.15);
+    --white:         #13182a;        /* "white" = dark card surface */
+    --footer-bg:     #07090f;
+    --shadow:        0 4px 24px rgba(255,107,157,0.12);
+    --shadow-hover:  0 12px 40px rgba(255,107,157,0.25);
+}
+
+/* ── Base body ─────────────────────────────────────────────────── */
+[data-theme="nexus"] body {
+    background: #0a0d14;
+    color: #f0e6ff;
+}
+
+/* scanline texture */
+[data-theme="nexus"] body::after {
+    content: '';
+    position: fixed; inset: 0; pointer-events: none; z-index: 9998;
+    background: repeating-linear-gradient(
+        0deg, transparent, transparent 3px,
+        rgba(255,107,157,0.018) 3px, rgba(255,107,157,0.018) 4px
+    );
+}
+
+/* ── Typography ────────────────────────────────────────────────── */
+[data-theme="nexus"] h1,
+[data-theme="nexus"] h2,
+[data-theme="nexus"] h3,
+[data-theme="nexus"] h4,
+[data-theme="nexus"] h5,
+[data-theme="nexus"] h6 { color: #f0e6ff; }
+
+[data-theme="nexus"] a { color: #f0e6ff; }
+[data-theme="nexus"] a:hover { color: var(--primary); }
+
+/* ── Preloader ─────────────────────────────────────────────────── */
+[data-theme="nexus"] #preloader {
+    background: #07090f;
+}
+[data-theme="nexus"] .preloader-logo { color: #ff6b9d; text-shadow: 0 0 30px rgba(255,107,157,0.5); }
+[data-theme="nexus"] .preloader-dots span:nth-child(1) { background: #ff6b9d; }
+[data-theme="nexus"] .preloader-dots span:nth-child(2) { background: #c084fc; }
+[data-theme="nexus"] .preloader-dots span:nth-child(3) { background: #fbbf24; }
+
+/* ── Announcement bar ──────────────────────────────────────────── */
+[data-theme="nexus"] .announcement-bar {
+    background: #07090f;
+    border-bottom: 1px solid rgba(255,107,157,0.2);
+    color: #ff6b9d;
+}
+
+/* ── Navbar ────────────────────────────────────────────────────── */
+[data-theme="nexus"] .main-navbar {
+    background: rgba(10,13,20,0.96) !important;
+    border-bottom: 1px solid rgba(255,107,157,0.15);
+    backdrop-filter: blur(24px);
+}
+[data-theme="nexus"] .main-navbar.scrolled {
+    box-shadow: 0 4px 30px rgba(255,107,157,0.12);
+}
+[data-theme="nexus"] .brand-name { color: #ff6b9d; text-shadow: 0 0 20px rgba(255,107,157,0.4); }
+[data-theme="nexus"] .brand-sub  { color: #fbbf24; }
+[data-theme="nexus"] .brand-icon { color: #ff6b9d; }
+
+[data-theme="nexus"] .search-group .form-control {
+    background: #13182a;
+    border-color: rgba(255,107,157,0.2);
+    color: #f0e6ff;
+}
+[data-theme="nexus"] .search-group .form-control::placeholder { color: #4d3d6a; }
+[data-theme="nexus"] .search-group .form-control:focus {
+    border-color: #ff6b9d;
+    box-shadow: 0 0 0 3px rgba(255,107,157,0.12);
+    background: #1a1f30;
+}
+[data-theme="nexus"] .btn-search { background: #ff6b9d; border-color: #ff6b9d; color: #07090f; font-weight: 700; }
+[data-theme="nexus"] .btn-search:hover { background: #fb7185; border-color: #fb7185; }
+
+[data-theme="nexus"] .nav-icon-btn { color: #8b7aa8; }
+[data-theme="nexus"] .nav-icon-btn:hover { color: #ff6b9d; background: rgba(255,107,157,0.08); }
+[data-theme="nexus"] .cart-badge { background: #ff6b9d; color: #07090f; }
+
+[data-theme="nexus"] .nav-link { color: #c4b5d8 !important; }
+[data-theme="nexus"] .nav-link:hover,
+[data-theme="nexus"] .nav-link.active { color: #ff6b9d !important; }
+[data-theme="nexus"] .nav-link.active::after { background: #ff6b9d; }
+
+/* Dropdown menus */
+[data-theme="nexus"] .dropdown-menu,
+[data-theme="nexus"] .mega-menu,
+[data-theme="nexus"] .user-dropdown {
+    background: #13182a !important;
+    border: 1px solid rgba(255,107,157,0.15) !important;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,107,157,0.08) !important;
+}
+[data-theme="nexus"] .dropdown-item { color: #c4b5d8 !important; }
+[data-theme="nexus"] .dropdown-item:hover { background: rgba(255,107,157,0.08) !important; color: #ff6b9d !important; }
+[data-theme="nexus"] .dropdown-divider { border-color: rgba(255,107,157,0.12) !important; }
+
+/* Login pill */
+[data-theme="nexus"] .login-pill {
+    background: linear-gradient(135deg,#ff6b9d,#c084fc);
+    box-shadow: 0 4px 20px rgba(255,107,157,0.3);
+}
+[data-theme="nexus"] .login-dropdown-card {
+    background: #13182a !important;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6) !important;
+    border: 1px solid rgba(255,107,157,0.15) !important;
+}
+[data-theme="nexus"] .login-choice { background: #13182a !important; color: #c4b5d8 !important; }
+[data-theme="nexus"] .login-choice:hover { background: rgba(255,107,157,0.08) !important; color: #ff6b9d !important; }
+
+/* User dropdown header bg */
+[data-theme="nexus"] .user-dropdown li:first-child > div {
+    background: linear-gradient(135deg,rgba(255,107,157,0.12),rgba(192,132,252,0.08)) !important;
+    border-color: rgba(255,107,157,0.15) !important;
+}
+
+/* ── Page / body bg ────────────────────────────────────────────── */
+[data-theme="nexus"] .bg-white { background: #13182a !important; }
+[data-theme="nexus"] .bg-light { background: #0f1220 !important; }
+[data-theme="nexus"] .bg-cream { background: #0a0d14 !important; }
+[data-theme="nexus"] .border { border-color: rgba(255,107,157,0.15) !important; }
+[data-theme="nexus"] .border-bottom { border-color: rgba(255,107,157,0.12) !important; }
+[data-theme="nexus"] hr { border-color: rgba(255,107,157,0.12); }
+
+/* ── Cards & surfaces ──────────────────────────────────────────── */
+[data-theme="nexus"] .product-card,
+[data-theme="nexus"] .card,
+[data-theme="nexus"] .rounded-3,
+[data-theme="nexus"] [class*="bg-white"],
+[data-theme="nexus"] [style*="background:#fff"],
+[data-theme="nexus"] [style*="background: #fff"],
+[data-theme="nexus"] [style*="background:white"],
+[data-theme="nexus"] [style*="background: white"] {
+    background: #13182a !important;
+    border-color: rgba(255,107,157,0.12) !important;
+    color: #f0e6ff !important;
+}
+[data-theme="nexus"] .product-card {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    transition: all 0.3s;
+}
+[data-theme="nexus"] .product-card:hover {
+    box-shadow: 0 12px 40px rgba(255,107,157,0.2), 0 0 0 1px rgba(255,107,157,0.2);
+    transform: translateY(-4px);
+}
+
+/* product badges */
+[data-theme="nexus"] .badge-sale  { background: #ff6b9d; color: #07090f; }
+[data-theme="nexus"] .badge-new   { background: #c084fc; color: #07090f; }
+[data-theme="nexus"] .product-price { color: #ff6b9d; }
+[data-theme="nexus"] .product-price-old { color: #4d3d6a; }
+[data-theme="nexus"] .product-name { color: #f0e6ff; }
+[data-theme="nexus"] .product-category { color: #8b7aa8; }
+[data-theme="nexus"] .product-rating { color: #fbbf24; }
+[data-theme="nexus"] .btn-add-cart {
+    background: transparent;
+    color: #ff6b9d;
+    border: 1px solid rgba(255,107,157,0.35);
+}
+[data-theme="nexus"] .btn-add-cart:hover {
+    background: #ff6b9d;
+    color: #07090f;
+    box-shadow: 0 0 20px rgba(255,107,157,0.4);
+}
+[data-theme="nexus"] .btn-wishlist { color: #8b7aa8; }
+[data-theme="nexus"] .btn-wishlist:hover,
+[data-theme="nexus"] .btn-wishlist.active { color: #ff6b9d; }
+
+/* ── Buttons ───────────────────────────────────────────────────── */
+[data-theme="nexus"] .btn-primary,
+[data-theme="nexus"] .btn-cart-large,
+[data-theme="nexus"] [style*="background:var(--primary)"],
+[data-theme="nexus"] [style*="background: var(--primary)"] {
+    background: #ff6b9d !important;
+    border-color: #ff6b9d !important;
+    color: #07090f !important;
+    font-weight: 700;
+    box-shadow: 0 4px 20px rgba(255,107,157,0.3);
+}
+[data-theme="nexus"] .btn-primary:hover,
+[data-theme="nexus"] .btn-cart-large:hover {
+    background: #fb7185 !important;
+    box-shadow: 0 6px 28px rgba(255,107,157,0.5) !important;
+}
+[data-theme="nexus"] .btn-outline-secondary {
+    border-color: rgba(255,107,157,0.3) !important;
+    color: #c4b5d8 !important;
+}
+[data-theme="nexus"] .btn-outline-secondary:hover {
+    background: rgba(255,107,157,0.08) !important;
+    border-color: #ff6b9d !important;
+    color: #ff6b9d !important;
+}
+
+/* ── Hero / Banner slider ──────────────────────────────────────── */
+[data-theme="nexus"] .hero-section { background: #07090f; }
+[data-theme="nexus"] .hero-progress-bar { background: rgba(255,107,157,0.15); }
+[data-theme="nexus"] #heroProgressBar {
+    background: linear-gradient(90deg,#ff6b9d,#c084fc) !important;
+    box-shadow: 0 0 10px rgba(255,107,157,0.5);
+}
+
+/* ── Section headings ──────────────────────────────────────────── */
+[data-theme="nexus"] .section-title,
+[data-theme="nexus"] .section-badge {
+    color: #f0e6ff !important;
+}
+[data-theme="nexus"] .section-badge {
+    background: rgba(255,107,157,0.1);
+    color: #ff6b9d !important;
+    border: 1px solid rgba(255,107,157,0.2);
+}
+[data-theme="nexus"] .section-divider { background: linear-gradient(90deg,transparent,#ff6b9d,#c084fc,transparent) !important; }
+
+/* ── Features ──────────────────────────────────────────────────── */
+[data-theme="nexus"] .feature-card {
+    background: #13182a !important;
+    border-color: rgba(255,107,157,0.12) !important;
+}
+[data-theme="nexus"] .feature-card:hover { border-color: #ff6b9d !important; box-shadow: 0 8px 30px rgba(255,107,157,0.15) !important; }
+[data-theme="nexus"] .feature-icon { background: rgba(255,107,157,0.1) !important; color: #ff6b9d !important; }
+
+/* ── Testimonials ──────────────────────────────────────────────── */
+[data-theme="nexus"] .testimonial-card { background: #13182a !important; border-color: rgba(255,107,157,0.12) !important; }
+[data-theme="nexus"] .testimonial-card::before { background: linear-gradient(135deg,rgba(255,107,157,0.08),transparent) !important; }
+
+/* ── Forms ─────────────────────────────────────────────────────── */
+[data-theme="nexus"] .form-control,
+[data-theme="nexus"] .form-select,
+[data-theme="nexus"] input[type="text"],
+[data-theme="nexus"] input[type="email"],
+[data-theme="nexus"] input[type="tel"],
+[data-theme="nexus"] input[type="password"],
+[data-theme="nexus"] input[type="number"],
+[data-theme="nexus"] textarea,
+[data-theme="nexus"] select {
+    background: #1a1f30 !important;
+    border-color: rgba(255,107,157,0.2) !important;
+    color: #f0e6ff !important;
+}
+[data-theme="nexus"] .form-control:focus,
+[data-theme="nexus"] .form-select:focus,
+[data-theme="nexus"] input:focus,
+[data-theme="nexus"] textarea:focus,
+[data-theme="nexus"] select:focus {
+    border-color: #ff6b9d !important;
+    box-shadow: 0 0 0 3px rgba(255,107,157,0.12) !important;
+    background: #1f2540 !important;
+}
+[data-theme="nexus"] .form-control::placeholder,
+[data-theme="nexus"] input::placeholder,
+[data-theme="nexus"] textarea::placeholder { color: #4d3d6a !important; }
+[data-theme="nexus"] .form-label { color: #c4b5d8 !important; }
+[data-theme="nexus"] .form-text,
+[data-theme="nexus"] .form-check-label { color: #8b7aa8 !important; }
+[data-theme="nexus"] .input-group-text {
+    background: #1a1f30 !important;
+    border-color: rgba(255,107,157,0.2) !important;
+    color: #8b7aa8 !important;
+}
+
+/* ── Tables ────────────────────────────────────────────────────── */
+[data-theme="nexus"] table { color: #f0e6ff; }
+[data-theme="nexus"] thead th,
+[data-theme="nexus"] .table thead th {
+    background: #1a1f30 !important;
+    color: #8b7aa8 !important;
+    border-color: rgba(255,107,157,0.12) !important;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+}
+[data-theme="nexus"] .table tbody tr { border-color: rgba(255,107,157,0.08) !important; }
+[data-theme="nexus"] .table tbody tr:hover { background: rgba(255,107,157,0.04) !important; }
+[data-theme="nexus"] .table td,
+[data-theme="nexus"] .table th { border-color: rgba(255,107,157,0.1) !important; }
+
+/* ── Badges ────────────────────────────────────────────────────── */
+[data-theme="nexus"] .badge.bg-success  { background: rgba(0,229,100,0.15) !important; color: #4ade80 !important; }
+[data-theme="nexus"] .badge.bg-warning  { background: rgba(251,191,36,0.15) !important; color: #fbbf24 !important; }
+[data-theme="nexus"] .badge.bg-danger   { background: rgba(255,107,107,0.15) !important; color: #ff6b6b !important; }
+[data-theme="nexus"] .badge.bg-info     { background: rgba(79,195,247,0.15) !important; color: #4fc3f7 !important; }
+[data-theme="nexus"] .badge.bg-secondary{ background: rgba(192,132,252,0.15) !important; color: #c084fc !important; }
+
+/* ── Alert/Flash ───────────────────────────────────────────────── */
+[data-theme="nexus"] .alert-success { background: rgba(0,229,100,0.08) !important; border-color: rgba(0,229,100,0.2) !important; color: #4ade80 !important; }
+[data-theme="nexus"] .alert-danger  { background: rgba(255,107,157,0.08) !important; border-color: rgba(255,107,157,0.2) !important; color: #ff6b9d !important; }
+[data-theme="nexus"] .alert-warning { background: rgba(251,191,36,0.08) !important; border-color: rgba(251,191,36,0.2) !important; color: #fbbf24 !important; }
+[data-theme="nexus"] .alert-info    { background: rgba(79,195,247,0.08) !important; border-color: rgba(79,195,247,0.2) !important; color: #4fc3f7 !important; }
+
+/* ── Cart page ─────────────────────────────────────────────────── */
+[data-theme="nexus"] .cart-item { border-color: rgba(255,107,157,0.12) !important; }
+[data-theme="nexus"] .cart-summary {
+    background: #13182a !important;
+    border: 1px solid rgba(255,107,157,0.15) !important;
+}
+[data-theme="nexus"] .qty-btn {
+    background: #1a1f30 !important;
+    border-color: rgba(255,107,157,0.2) !important;
+    color: #ff6b9d !important;
+}
+[data-theme="nexus"] .qty-btn:hover { background: rgba(255,107,157,0.12) !important; }
+
+/* ── Order status pills ────────────────────────────────────────── */
+[data-theme="nexus"] .status-pending    { background: rgba(251,191,36,0.1) !important; color: #fbbf24 !important; border: 1px solid rgba(251,191,36,0.2) !important; }
+[data-theme="nexus"] .status-processing { background: rgba(79,195,247,0.1) !important; color: #4fc3f7 !important; border: 1px solid rgba(79,195,247,0.2) !important; }
+[data-theme="nexus"] .status-shipped    { background: rgba(192,132,252,0.1) !important; color: #c084fc !important; border: 1px solid rgba(192,132,252,0.2) !important; }
+[data-theme="nexus"] .status-delivered  { background: rgba(0,229,100,0.1) !important; color: #4ade80 !important; border: 1px solid rgba(0,229,100,0.2) !important; }
+[data-theme="nexus"] .status-cancelled  { background: rgba(255,107,107,0.1) !important; color: #ff6b6b !important; border: 1px solid rgba(255,107,107,0.2) !important; }
+
+/* ── Pagination ────────────────────────────────────────────────── */
+[data-theme="nexus"] .page-link {
+    background: #13182a !important;
+    border-color: rgba(255,107,157,0.15) !important;
+    color: #c4b5d8 !important;
+}
+[data-theme="nexus"] .page-link:hover { background: rgba(255,107,157,0.1) !important; color: #ff6b9d !important; }
+[data-theme="nexus"] .page-item.active .page-link {
+    background: #ff6b9d !important;
+    border-color: #ff6b9d !important;
+    color: #07090f !important;
+}
+
+/* ── Footer ────────────────────────────────────────────────────── */
+[data-theme="nexus"] footer,
+[data-theme="nexus"] .site-footer {
+    background: #07090f !important;
+    border-top: 1px solid rgba(255,107,157,0.12) !important;
+}
+[data-theme="nexus"] .footer-bottom { background: #04060a !important; border-color: rgba(255,107,157,0.1) !important; }
+[data-theme="nexus"] .footer-links a { color: #8b7aa8 !important; }
+[data-theme="nexus"] .footer-links a:hover { color: #ff6b9d !important; }
+[data-theme="nexus"] .payment-badge {
+    background: #1a1f30 !important;
+    border-color: rgba(255,107,157,0.15) !important;
+    color: #8b7aa8 !important;
+}
+[data-theme="nexus"] .social-link { background: #1a1f30 !important; color: #8b7aa8 !important; }
+[data-theme="nexus"] .social-link:hover { background: #ff6b9d !important; color: #07090f !important; }
+
+/* ── Back to top ───────────────────────────────────────────────── */
+[data-theme="nexus"] .back-to-top {
+    background: linear-gradient(135deg,#ff6b9d,#c084fc) !important;
+    box-shadow: 0 4px 20px rgba(255,107,157,0.35) !important;
+}
+
+/* ── Toast ─────────────────────────────────────────────────────── */
+[data-theme="nexus"] #cartToast { background: #1a1f30 !important; border: 1px solid rgba(255,107,157,0.2) !important; color: #f0e6ff !important; }
+
+/* ── Login / Register page ─────────────────────────────────────── */
+[data-theme="nexus"] .login-card,
+[data-theme="nexus"] .auth-card {
+    background: #13182a !important;
+    border: 1px solid rgba(255,107,157,0.15) !important;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5) !important;
+}
+
+/* ── Account / Profile page ────────────────────────────────────── */
+[data-theme="nexus"] .account-tab-link { color: #8b7aa8 !important; }
+[data-theme="nexus"] .account-tab-link:hover { background: rgba(255,107,157,0.06) !important; color: #ff6b9d !important; }
+[data-theme="nexus"] .account-tab-link.active { background: rgba(255,107,157,0.1) !important; color: #ff6b9d !important; }
+
+/* ── Product detail page ───────────────────────────────────────── */
+[data-theme="nexus"] .product-gallery-thumb {
+    border-color: rgba(255,107,157,0.15) !important;
+}
+[data-theme="nexus"] .thumb-img.active { border-color: #ff6b9d !important; }
+[data-theme="nexus"] .product-tabs .nav-link { color: #8b7aa8 !important; }
+[data-theme="nexus"] .product-tabs .nav-link.active {
+    color: #ff6b9d !important;
+    border-color: #ff6b9d !important;
+}
+[data-theme="nexus"] .review-card { background: #13182a !important; border-color: rgba(255,107,157,0.12) !important; }
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+[data-theme="nexus"] ::-webkit-scrollbar { width: 7px; height: 7px; }
+[data-theme="nexus"] ::-webkit-scrollbar-track { background: #07090f; }
+[data-theme="nexus"] ::-webkit-scrollbar-thumb { background: rgba(255,107,157,0.25); border-radius: 99px; }
+[data-theme="nexus"] ::-webkit-scrollbar-thumb:hover { background: rgba(255,107,157,0.45); }
+
+/* ── Selection ─────────────────────────────────────────────────── */
+[data-theme="nexus"] ::selection { background: rgba(255,107,157,0.25); color: #f0e6ff; }
+
+/* ══════════════════════════════════════════════════════════════════
+   DARK MODE TOGGLE BUTTON
+   ══════════════════════════════════════════════════════════════════ */
+#dmToggleBtn {
+    position: fixed;
+    bottom: 84px;
+    right: 20px;
+    z-index: 8888;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    /* Light default */
+    background: #ffffff;
+    color: #3B2430;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+#dmToggleBtn:hover { transform: scale(1.12) rotate(15deg); }
+#dmToggleBtn .dm-icon-light { display: block; }
+#dmToggleBtn .dm-icon-dark  { display: none; }
+
+/* When nexus is active */
+[data-theme="nexus"] #dmToggleBtn {
+    background: linear-gradient(135deg,#ff6b9d,#c084fc);
+    color: #07090f;
+    box-shadow: 0 4px 20px rgba(255,107,157,0.4), 0 0 30px rgba(192,132,252,0.2);
+    animation: nexus-pulse 2.5s ease-in-out infinite;
+}
+[data-theme="nexus"] #dmToggleBtn .dm-icon-light { display: none; }
+[data-theme="nexus"] #dmToggleBtn .dm-icon-dark  { display: block; }
+
+@keyframes nexus-pulse {
+    0%,100% { box-shadow: 0 4px 20px rgba(255,107,157,0.4), 0 0 30px rgba(192,132,252,0.2); }
+    50%      { box-shadow: 0 4px 30px rgba(255,107,157,0.65), 0 0 50px rgba(192,132,252,0.35); }
+}
+
+/* Tooltip on hover */
+#dmToggleBtn::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 54px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1a1f30;
+    color: #f0e6ff;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+#dmToggleBtn:hover::before { opacity: 1; }
+
+/* ── Transition smoothness for all toggled elements ─────────────── */
+[data-theme="nexus"] *,
+[data-theme="nexus"] *::before,
+[data-theme="nexus"] *::after {
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease !important;
+}
+/* But keep transform transitions fast for hover effects */
+[data-theme="nexus"] .product-card,
+[data-theme="nexus"] .btn,
+[data-theme="nexus"] #dmToggleBtn {
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1) !important;
+}
